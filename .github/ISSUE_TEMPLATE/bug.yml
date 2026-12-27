@@ -1,0 +1,32 @@
+name: Bug
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be reproduced?
+      description: If it is about syncing, say what the app told you and what was actually wrong. Please don't attach movies or subtitles that you have no right to share.
+      placeholder: |
+        1. Open…
+        2. Press…
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Windows, Safari on an iPhone…
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Video and subtitle formats
+      placeholder: MP4 with AAC audio, SRT

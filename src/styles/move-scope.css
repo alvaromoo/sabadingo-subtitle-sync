@@ -1,0 +1,30 @@
+/* Phones: the row */
+.scrow.intl,.scrow.inv{flex-direction:row;align-items:center;gap:10px;min-height:52px}
+.scrow.intl>.scope,.scrow.inv>.scope{flex:1;min-width:0}
+.scrow.intl{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -2px;padding:0 2px}
+.scrow.intl>.mvl,.scrow.inv>.mvl{white-space:nowrap}
+@media(max-width:520px){.scrow.intl>.mvl{display:none}}
+.scrow.inv>.mvl{display:none}
+@media(max-height:559px) and (orientation:landscape) and (min-width:600px) and (max-width:1199px){.work .vcol .screen{height:min(calc((50vw - 30px)*9/16),calc(100dvh - 128px))}}
+/* Desktop: the slot in the overview row */
+.scrow.inov{flex:none;width:224px;flex-direction:row;align-items:center;min-height:36px}
+.scrow.inov>.mvl{display:none}
+.scrow.inov>.scope{flex:1;min-width:0;padding:2px}
+.scrow.inov .scope button{min-height:30px;font-size:13px}
+.scrow.inov .scope button:not([aria-checked=true]){flex:0 0 34px;font-size:0;gap:0;padding:0}
+.scrow.inov .scope button[aria-checked=true]{flex:1 1 auto;min-width:0;overflow:hidden}
+/* Outside Manual, no text: the selected block already says it, and the overview takes its place */
+.scrow.inov>.mvt{display:none}
+/* Desktop: icons only; the active one, with its number. The name is in title and aria-label */
+.scrow.inov{width:auto}
+.scrow.inov .scope button[aria-checked=true]{flex:0 0 auto;font-size:0;gap:0;padding:0 9px}
+.scrow.inov .scope button[aria-checked=true][data-n]::after{content:attr(data-n);font-size:13px;font-weight:600;margin-left:5px}
+/* Touch: selecting several */
+.smDone{display:none;order:9;flex:none;min-height:40px;padding:0 14px;background:var(--blu,#4fa8e8);color:#0d0b10;border-color:transparent;font-weight:600}
+.scrow.sm>.smDone{display:inline-flex;align-items:center}
+.scrow.sm.nomv>.mvt{flex:1}
+/* When selecting several, the other two shrink to icons so "Done" fits */
+.scrow.sm .scope button:not([aria-checked=true]){font-size:0;gap:0;flex:0 0 46px;padding:0}
+.scrow.sm .scope button:not([aria-checked=true]) svg{display:inline-block}
+.scrow.sm .scope button[aria-checked=true]{flex:1 1 auto;min-width:0;white-space:nowrap}
+body.sm #tlw{box-shadow:inset 0 0 0 2px #4fa8e8;border-radius:8px}

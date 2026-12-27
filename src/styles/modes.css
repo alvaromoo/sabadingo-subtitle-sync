@@ -1,0 +1,71 @@
+/* Mode switch: a frame of light that jumps from one mode to another; the light goes around in the direction of the jump. */
+@property --acc{syntax:'<color>';inherits:true;initial-value:#4fa8e8}
+@property --ang{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --lx{syntax:'<length>';inherits:true;initial-value:0px}
+@property --lx2{syntax:'<length>';inherits:true;initial-value:0px}
+.tabrow{display:block}
+.sw{--ring:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);--jump:cubic-bezier(.7,0,.3,1);position:relative;isolation:isolate;display:flex;padding:4px;border-radius:12px;background:var(--screen);--acc:#4fa8e8;transition:--acc .35s}
+.sw[data-m=man]{--acc:var(--teal)}.sw[data-m=edit]{--acc:var(--amb)}
+.sw::before,.sw::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:0;pointer-events:none;-webkit-mask:var(--ring);-webkit-mask-composite:xor;mask-composite:exclude}
+.sw::before{background:var(--line)}
+.sw::after{opacity:.6;transition:--lx .62s var(--jump),--lx2 .62s .08s var(--jump),opacity .5s;
+  background:radial-gradient(64px 40px at var(--lx) 0%,#fff,var(--acc) 28%,transparent 72%),radial-gradient(64px 40px at var(--lx2) 100%,color-mix(in oklab,var(--acc) 60%,#4fa8e8),transparent 72%)}
+.sw.mv::after{opacity:1;transition-property:--lx,--lx2,opacity;transition-duration:.62s,.62s,.1s}
+.sw-o{position:relative;z-index:2;flex:1 1 auto;justify-content:center;gap:6px;padding:0 8px;border:0;background:transparent;color:var(--mute);white-space:nowrap;border-radius:9px;transition:color .25s}
+.sw-o:hover:not(:disabled){background:transparent;border-color:transparent}.sw-o:hover:not(:disabled):not([aria-checked=true]):not([aria-disabled=true]){color:var(--ink)}
+/* Without a video, Auto isn't available but is readable (5.7:1) and, when tapped, explains why. */
+.sw-o[aria-disabled=true]{color:#8c8594}.sw-o[aria-disabled=true]:hover{color:var(--mute)}
+.fchip.pulse{animation:chpulse 1.1s ease-out 2}
+@keyframes chpulse{0%{box-shadow:0 0 0 0 #45c4b8aa;border-color:var(--teal)}100%{box-shadow:0 0 0 10px #45c4b800}}
+@media(prefers-reduced-motion:reduce){.fchip.pulse{animation:none;border-color:var(--teal)}}
+.sw-o:disabled{opacity:.35;cursor:default}
+.sw-o svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sw-o[aria-checked=true]{color:var(--acc);font-weight:600;text-shadow:0 0 12px color-mix(in oklab,var(--acc) 45%,transparent);transition:color .3s .22s}
+.sw-o:focus-visible{outline-offset:1px;outline-color:var(--ink)}
+.sw-clip{position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none}
+.sw-ind{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:9px;pointer-events:none;
+  transition:transform .62s var(--jump),width .62s var(--jump),--ang .62s var(--jump);box-shadow:0 0 18px -8px var(--acc)}
+.sw-ind::before,.sw-ind::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;-webkit-mask:var(--ring);-webkit-mask-composite:xor;mask-composite:exclude;
+  background:conic-gradient(from var(--ang),color-mix(in oklab,var(--acc) 32%,transparent) 0 4%,var(--acc) 19%,#fff 24.5%,color-mix(in oklab,var(--acc) 32%,transparent) 26% 54%,var(--acc) 69%,#fff 74.5%,color-mix(in oklab,var(--acc) 32%,transparent) 76% 100%)}
+.sw-ind::after{inset:-3px;padding:4px;filter:blur(5px);opacity:.22;transition:opacity .45s}
+.sw.mv .sw-ind::after{opacity:1;transition-duration:.12s}
+@media(max-width:400px){.sw-o{gap:5px;padding:0 6px;font-size:15px}.sw-o svg{width:15px;height:15px}}
+/* The rules inside the panel look at the panel's width, not the window's: a classic scrollbar takes 15 px from it. */
+.pbox>.panel{container-type:inline-size}
+@container (max-width:370px){.sw-o{gap:5px;padding:0 6px}.sw-o svg{width:15px;height:15px}.scope button{flex:1 1 auto;padding:0 4px;gap:4px}}
+@container (max-width:340px){.scope button svg{display:none}}
+@media(max-width:360px){.sw-o svg{display:none}}
+@media(prefers-reduced-motion:reduce){.sw,.sw::after,.sw-ind,.sw-ind::after,.sw-o{transition:none!important}}
+/* In Manual, FPS go below the offset and the sync points. */
+.work.man #t-fps{border-top:1px solid var(--line);padding-top:12px}
+.edbtn{gap:6px}
+.edhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:44px}.edhead[hidden],.edhead button[hidden]{display:none}
+.edtag{display:inline-flex;align-items:center;gap:6px;color:var(--amb);font-weight:700;flex:1 0 auto;white-space:nowrap}
+.edact{display:flex;gap:8px;flex:1 0 auto;justify-content:flex-end}.edact button{white-space:nowrap}
+#edCount{color:var(--amb);font-weight:400;opacity:.85}#edCount:not(:empty)::before{content:"· "}
+.edhead .main{background:var(--amb);border-color:var(--amb);color:#231a05}
+/* The switch already says Edit is on, so there is no "Editing" or "Done". Changes are counted on the tab. */
+.edhead,.edhead[hidden]{display:none}
+.sw-o .swn{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--amb);color:#231a05;font:600 11px/16px Inter,system-ui,sans-serif;text-align:center;text-shadow:none}.sw-o .swn:empty,.work:not(.editing) .sw-o .swn{display:none}
+/* In Edit the footer is about the text: neither the timing status nor "Reset timing", which belong to Manual. */
+.work.editing .foot2 #state,.work.editing .foot2 #reset{display:none}.foot2 #edDrop[hidden],.work:not(.editing) .foot2 #edDrop{display:none}
+/* In Manual, analyzing is done from Auto or with the D key. */
+.offrow #dgGo{display:none}
+/* A single "selected" style in the panel: tinted background and colored text, with no outline or glow. */
+.sw-o[aria-checked=true]{text-shadow:none}.sw-ind{box-shadow:none}.sw-ind::after{opacity:0}
+.scope button[aria-checked=true]{background:#45c4b824;box-shadow:none}.scope button[aria-checked=true][data-sc=from]{background:#4fa8e824;box-shadow:none}.scope button[aria-checked=true][data-sc=one]{background:#f2b84b24;box-shadow:none}
+.chips button.on{background:#45c4b824;color:var(--teal);border-color:#45c4b866;font-weight:600}.chips button.on small{color:var(--teal)}
+/* FPS in two short rows: the video's, without a big figure, and the subtitles'. */
+#t-fps{gap:8px}#t-fps .pt{border:0;padding:0}#t-fps #vfBig{font:inherit;font-weight:600}#t-fps #vfBig b{color:var(--ink);font-weight:600}#t-fps .pt>.inl>strong,#t-fps>p>strong{font-weight:400;color:var(--mute)}#t-fps #vfEdit{min-height:36px;padding:4px 12px}#t-fps>p{margin:0}
+.work.editing .panel{box-shadow:inset 0 0 0 2px var(--amb)}
+.work.editing .tlw{border-color:var(--amb)}
+/* In "Original", the blocks are in the white of its button: it's clear that it's the other version. */
+.cbg{position:absolute;top:98px;height:56px;border:1.5px dashed #45c4b8cc;border-radius:6px;background:#45c4b810;pointer-events:none}
+.tlw.abA .cb{background:#3a3542;border-color:#e9e4efaa;color:#e9e4ef}
+.tlw.abA .cb.cur{background:#e9e4ef;color:#1b1722}
+.work.editing .cb{background:#3d3115;border-color:var(--amb)}
+.work.editing .cb.cur{background:var(--amb);color:#231a05}
+.work.editing .cb.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--bg)}
+.work.editing .ob,.work.editing .pm{opacity:.25}
+.work.editing .sub{outline:2px dashed rgba(242,184,75,.55);outline-offset:6px;border-radius:4px}
+.work.editing .sub:empty{outline:0}

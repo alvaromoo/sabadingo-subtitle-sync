@@ -1,0 +1,52 @@
+/* Original / Synced: over the video, to compare without pausing; "Original" only changes what is shown, never the timing. */
+.ab{position:absolute;top:10px;right:10px;display:flex;padding:3px;gap:2px;border-radius:999px;background:#0b0a10cc;box-shadow:0 0 0 1px #ffffff1f,0 6px 18px -6px #000;backdrop-filter:blur(6px);z-index:3}
+.ab[hidden],.work.editing .ab{display:none}
+.ab{cursor:pointer}
+.ab button{border:0;background:none;color:#b9b3c2;font:600 12.5px/1 inherit;padding:8px 13px;min-height:32px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.ab button:hover{color:#fff}
+/* Tinted, like the active mode: the solid color competed with the video. */
+.ab button[aria-checked=true]{background:#12312f;color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.ab button[data-ab="0"][aria-checked=true]{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #e9e4ef}
+.sub.orig{color:#e9e4ef;opacity:.92}
+.vcol{container-type:inline-size}
+.transport{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+.transport>*{flex:none}
+.transport .grow{flex:1}
+@container (max-width:720px){#vol{display:none}}
+@container (max-width:640px){.tc .mute{display:none}}
+@container (max-width:470px){#bPrev,#bNext{display:none}}
+@container (max-width:380px){#bMute{display:none}}
+/* Very narrow (320 px): the timecode moves to its own line so full screen doesn't overflow. */
+@container (max-width:330px){.transport{flex-wrap:wrap;row-gap:2px}.tc{order:9;flex-basis:100%;margin:0;text-align:center}}
+button.ic{padding:0;width:44px;justify-content:center}
+button.ic[hidden]{display:none}
+button.ic.play{width:56px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tc{font-variant-numeric:tabular-nums;margin-left:8px;white-space:nowrap}
+.rate{color:var(--red);font-weight:600;font-variant-numeric:tabular-nums}
+.grow{flex:1}
+#vol{width:90px;accent-color:var(--ink);min-height:44px}
+.tlzone{display:flex;flex-direction:column}
+.keyhelp{position:fixed;z-index:20;right:max(2vw,16px);top:76px;width:min(480px,calc(100vw - 32px));max-height:calc(100% - 96px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 20px 60px #000a}
+.keyhelp:focus:not(:focus-visible){outline:none}.keyhelp td{border-bottom:1px solid var(--line);padding:6px 8px}.keyhelp td.k{white-space:nowrap}.legal{margin:6px 0 10px}.legal a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}.legal .cr{display:block}.keyhelp .kc{white-space:nowrap}
+/* On a phone the table doesn't fit in two columns: each shortcut goes above what it does. */
+@media (max-width:560px){.keyhelp tr,.keyhelp td{display:block}.keyhelp td.k{border-bottom:0;padding-bottom:2px;white-space:normal}.keyhelp td.k+td{padding-top:0;padding-bottom:10px}}
+kbd{display:inline-block;min-width:1.8em;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--screen);font:600 13px Inter,system-ui,sans-serif;text-align:center}
+@media(min-width:900px) and (min-height:560px){
+  .work{height:100dvh}
+  /* The panel is a full-height column, next to the video and the timeline. */
+  .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,400px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "v p" "t p";column-gap:16px}
+  .work>.bar{grid-area:bar}.stage{display:contents}.vcol{grid-area:v;min-height:0}.stage>.pbox{grid-area:p;min-height:0}.tlzone{grid-area:t;min-width:0}
+  .vcol .screen{flex:1;min-height:0;aspect-ratio:auto}
+  .stage>.pbox{min-height:0}.pbox>.panel{overflow-y:auto;min-height:0;height:100%}
+  /* The footer, with "Download", stays at the bottom even when the panel scrolls. */
+  .pbox>.panel{padding-bottom:0}.foot2{position:sticky;bottom:0;z-index:4;background:var(--panel);padding-bottom:16px}
+  /* Without a footer (Auto, or no subtitles), the panel keeps its bottom margin. */
+  .work:not(.editing) .pbox:not([data-dg=tool])>.panel,.pbox.nosub>.panel{padding-bottom:16px}
+  /* If the panel scrolls, the files and the mode switch stay in place. */
+  .pbox>.panel{padding-top:0}.pbox>.panel>.phead{position:sticky;top:0;z-index:4;background:var(--panel);padding-top:16px}
+}
+.work:fullscreen{width:100%;height:100%}
+.work:fullscreen>.bar{display:none}
+.work:fullscreen .stage{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(300px,360px)}
+.work:fullscreen .vcol .screen{flex:1;min-height:0;aspect-ratio:auto}
+.work:fullscreen .stage>.pbox{min-height:0}.work:fullscreen .pbox>.panel{overflow-y:auto;min-height:0;height:100%;padding-top:0}.work:fullscreen .pbox>.panel>.phead{position:sticky;top:0;z-index:4;background:var(--panel);padding-top:16px}

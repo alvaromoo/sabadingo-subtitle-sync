@@ -1,0 +1,86 @@
+/* Idle, a slot for the picture and another for the subtitle line, in their places; each one opens its file and lights up when it arrives. */
+.ph{position:absolute;inset:0;pointer-events:none}
+.ph button{pointer-events:auto;position:absolute;background:none;border:1.5px dashed #5a5363;color:#6f6779;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,color .3s,background .3s,opacity .4s}
+.ph button:hover,.ph button:focus-visible{border-color:#8d8598;color:var(--mute);background:#ffffff05}
+.phv{left:9%;right:9%;top:9%;bottom:30%;border-radius:12px}.phv svg{width:clamp(24px,4vw,40px);height:auto}
+.phs{left:30%;right:30%;bottom:9%;height:12%;min-height:26px;max-height:46px;border-radius:99px;overflow:hidden}.phs svg{position:relative;width:clamp(16px,2.4vw,24px);height:auto}
+.phs .fl{position:absolute;inset:0;background:linear-gradient(90deg,#45c4b833,#45c4b866,#45c4b833);transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hassub .phs{border-style:solid;border-color:#45c4b8aa;color:var(--teal)}.hassub .phs .fl{transform:none}
+.screen.dv .phv,.screen.ds .phs{border-color:var(--teal);color:var(--teal);background:#45c4b80d}
+.screen:has(#sub:not(:empty)) .phs{opacity:0;pointer-events:none}.hasvid .phv{display:none}.hasvid .phs{background:#0b0a10b3}.hasvid.hassub .phs{display:none}
+.sub{position:absolute;left:5%;right:5%;bottom:6%;text-align:center;pointer-events:none;font-weight:600;font-size:clamp(15px,2.4vw,26px);line-height:1.3;color:#fff;text-shadow:0 0 4px #000,0 2px 3px #000,0 0 1px #000;white-space:pre-line}
+.panel{background:var(--panel);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.phead{display:flex;flex-direction:column;gap:inherit}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{justify-content:center;padding:8px 4px}
+.tab{display:none;flex-direction:column;gap:12px}
+.tab.show{display:flex}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.big b{color:var(--teal);font-weight:700}
+.pt{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.pt.pick{border-color:var(--teal)}
+.pts{display:flex;flex-direction:column;gap:10px}
+.pm{position:absolute;top:28px;bottom:2px;border-left:2px dashed var(--ink);pointer-events:none}
+.cutm{position:absolute;top:28px;bottom:2px;border-left:2px dashed #4fa8e8;pointer-events:none}
+.cb.solo{border:2px dashed var(--amb)}
+.cb.mv{background:#16384f;border-color:#4fa8e8;color:var(--ink)}
+.cb.mv.one{background:#4a3a16;border-color:var(--amb)}
+.cb.still{opacity:.45}
+.scrow{display:flex;flex-direction:column;gap:6px}
+.scrow[hidden]{display:none}
+.scope{display:flex;gap:3px;background:var(--screen);border:1px solid var(--line);border-radius:11px;padding:3px}
+.scope button{border:0;background:none;color:var(--mute);min-height:36px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:7px}
+.scope button svg{fill:currentColor;flex:none}
+.scope button{white-space:nowrap}
+.scope button{flex:1;justify-content:center;padding:0 6px;gap:5px}
+.scope button:hover:not([aria-checked=true]){color:var(--ink);background:none}
+.scope button[aria-checked=true]{color:var(--teal);background:#000;box-shadow:0 0 0 1px var(--teal) inset;font-weight:600}
+.scope button[aria-checked=true][data-sc=from]{color:#4fa8e8;box-shadow:0 0 0 1px #4fa8e8 inset}
+.scope button[aria-checked=true][data-sc=one]{color:var(--amb);box-shadow:0 0 0 1px var(--amb) inset}
+.lnb{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+/* The selected subtitle's text, on its own line and up to two lines, to confirm which one is being adjusted. */
+.lnx{flex:1 1 100%;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#rvBox[hidden],#rvBox [hidden],#lnBox[hidden],#lnBack[hidden],#lnPin[hidden],#lnAdd[hidden],#lnBox .lng [hidden]{display:none}.srb:focus-visible{position:static;width:auto;height:auto;clip-path:none}.ga:has(.srb:focus-visible){flex-wrap:wrap}.ga .srb:focus-visible{flex-basis:100%}
+#lnPin{white-space:nowrap;flex:none;margin-left:auto}#lnBack{white-space:nowrap;flex:none}#lnBox>.inl{flex-wrap:wrap}#rvBox{border-color:var(--amb)}#rvBox>.inl{flex-wrap:wrap}#rvBox strong,#rvGo{white-space:nowrap}#rvBox button{flex:none}#rvEnd{margin-left:auto}#lnN{white-space:nowrap}
+.lng{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 8px;align-items:center}
+.lng input{width:100%}
+@media(pointer:coarse){.scope button{min-height:44px}}
+/* On narrow screens, and in landscape with a narrow panel, the selector drops the icons so the names fit. */
+@media(max-width:420px),(max-height:559px) and (orientation:landscape) and (max-width:760px){.scope button svg{display:none}}
+/* Touch targets of at least 44 px. */
+/* "−" and "+" are icons, centered in the box with any font; on touch, the 44 px min-width still rules. */
+#zout,#zin{padding:0;width:36px;justify-content:center}
+@media(pointer:coarse){.zctl button,#zout,#zin,#zfit,.lnow,.fchip>button.pick{min-height:44px}#zout,#zin{min-width:44px}.ab button{min-height:44px}#lnBox label{min-height:44px;display:flex;align-items:center}}
+.pm b{position:absolute;top:0;left:4px;font-size:12px;line-height:1;background:var(--ink);color:var(--bg);border-radius:3px;padding:1px 4px}
+.pt .q{font-size:14px;color:var(--mute);white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nudge{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.nudge button{padding:0;justify-content:center;font-variant-numeric:tabular-nums}
+.inl{display:flex;align-items:center;gap:8px}
+.inl label{margin:0;font-size:16px;color:var(--mute)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo button{justify-content:center}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chips button{padding:0 2px;justify-content:center;flex-direction:column;gap:0;line-height:1.1;font-variant-numeric:tabular-nums}
+#vfBig{white-space:nowrap;flex:none}.inl>strong{flex:none}
+@media(max-width:380px){.az .row button{font-size:14px;padding-inline:6px}}
+@media(max-width:380px){.chips button{font-size:14px;letter-spacing:-.01em}#vfBig{font-size:30px}}
+.chips small{font-size:12px;color:var(--teal)}
+.chips button.on small{color:var(--bg)}
+.foot2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+/* If it doesn't all fit in one row, the status isn't truncated and "Download" doesn't shrink: it moves to its own row. */
+.foot2{transition:box-shadow .2s}.foot2.over{box-shadow:0 -12px 12px -12px #000}
+.foot2 #state{flex:1 1 0;min-width:7.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot2>button:not(.dlm){flex:none}
+/* In Manual, the same "Download" as at the end of the automatic process: flat teal. */
+.dlm{flex:1 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;justify-content:center;gap:8px;border:0;border-radius:10px;font-weight:600;color:#06201e;background:var(--teal);box-shadow:0 8px 24px -10px #45c4b8cc,inset 0 1px 0 #ffffff55;transition:background .2s,box-shadow .3s,transform .2s}
+.dlm:hover{background:#5ad3c7}.dlm:active{transform:scale(.97)}.dlm .dli{width:16px;height:16px}
+.dlm[hidden],.work:not(.editing) .pbox:not([data-dg=tool]) .dlm,.pbox.nosub .dlm{display:none}
+/* With "Download" visible, the status is redundant: the big figure already shows the timing. */
+/* What was moved does stay: the figure doesn't say which subtitles were moved separately. */
+.work:not(.editing) .foot2:has(.dlm:not([hidden])) #state:not(.hasmv){display:none}
+.work:not(.editing) .foot2:has(.dlm:not([hidden])) #state .sb{display:none}
+/* With moved subtitles, the status goes on its own line above the buttons: the counts don't fit next to them and would be cut off. */
+.foot2 #state.hasmv{flex-basis:100%;white-space:normal}
+.ptg{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:6px;align-items:center}
+.ptg input{width:100%}

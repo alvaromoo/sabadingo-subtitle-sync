@@ -1,0 +1,45 @@
+/* The notice: a dark card in the header, between the title and the buttons.
+   tPlace() gives it the height, right edge and width that fit; on phones it moves to the bottom, full width. */
+.toast{position:fixed;z-index:30;top:var(--tt,12px);right:var(--tr,16px);max-width:var(--tw,min(640px,calc(100vw - 32px)));display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:6px 14px;border-radius:10px;background:var(--raise);border:1px solid var(--line);color:var(--ink);font-size:14px;line-height:1.35;font-weight:400;text-align:left;box-shadow:0 8px 24px #0008;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:none}
+.toast .ti{flex:none;width:18px;height:18px;color:var(--teal)}
+.toast.err{border-color:var(--red)}.toast.err .ti{color:var(--red)}
+.toast .tx{flex:1 1 auto;min-width:0}.toast .tx b{display:block;font-weight:700}.toast .tx span{color:#c9c1d2}
+.toast.act{pointer-events:auto;padding:4px 4px 4px 14px}.toast .acts{flex:none;display:flex;align-items:center;gap:4px}.toast.act:not(.show){pointer-events:none}
+.toast button{flex:none;min-height:36px;padding:4px 12px;border-radius:8px;background:transparent;color:var(--ink);border:1px solid #8d8598;font-size:14px;font-weight:600;white-space:nowrap}
+.toast button.pri{background:var(--teal);color:#06201d;border-color:var(--teal)}
+.toast button.tx2{width:36px;padding:0;border-color:transparent;color:var(--mute);display:inline-flex;align-items:center;justify-content:center}
+.toast button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.toast{left:12px;right:12px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;flex-wrap:wrap}.toast .tx{flex-basis:calc(100% - 28px)}.toast .acts{gap:8px;margin-left:auto}.toast button{min-height:44px}.toast button.tx2{width:44px}body:has(.toast.show){padding-bottom:120px}}
+@media(prefers-reduced-motion:reduce){.toast{transform:none!important;transition:opacity .12s!important}}
+.ttl{flex:1 1 260px;min-width:0}
+.ttl p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.files{flex:0 1 auto}
+.files{flex-wrap:wrap}
+.files select{max-width:11em}
+.bar button,.bar .btn{padding:8px 12px}
+.tlbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.tlbar input[type=range]{width:160px;accent-color:var(--red);min-height:44px}
+.tlw{position:relative;overflow-x:auto;overflow-y:hidden;margin-top:4px;background:var(--screen);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.tli{position:relative;height:160px}
+.wave{position:absolute;top:44px;left:0;height:48px;pointer-events:none}
+.wl{position:absolute;top:60px;left:12px;font-size:13px;color:var(--mute);pointer-events:none;white-space:nowrap}
+.rul{position:absolute;left:0;right:0;top:0;height:26px;border-bottom:1px solid var(--line)}
+.tk{position:absolute;top:0;height:26px;border-left:1px solid var(--line);padding:4px 0 0 5px;font-size:13px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ob{position:absolute;top:33px;height:6px;background:var(--mute);opacity:.55;border-radius:2px}
+.cb{position:absolute;top:98px;height:56px;background:#1d4744;border:1px solid var(--teal);border-radius:6px;padding:4px 6px;font-size:13px;line-height:1.3;overflow:hidden;color:var(--ink)}
+.cb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.cb:hover{border-color:var(--ink)}
+.cb.cur{background:var(--teal);color:#06201e}
+.cb.neg{border-color:var(--red)}
+.phd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--red);pointer-events:none}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+td{padding:8px 10px;border-bottom:1px solid #2a2530;vertical-align:top}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.drop{outline:3px dashed var(--teal);outline-offset:-12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tlw{scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}.tlw::-webkit-scrollbar{display:none}
+.tlw.panning{cursor:grabbing}

@@ -1,0 +1,47 @@
+/* Fonts bundled with the page (SIL Open Font License, in fonts/): nothing is requested from third parties. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--tl:#7de6db;--field:#7a7285;--bg:#16131a;--panel:#211d26;--line:#3a3442;--ink:#f3efe8;--mute:#a79fb0;--red:#ff5a4e;--teal:#45c4b8;--screen:#060507}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:26px;margin-bottom:12px}
+p{margin:0}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--mute)}
+button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* A quick click on a control doesn't select its text. */
+button,.btn,[role=radio],[role=tab]{user-select:none;-webkit-user-select:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=number],input[type=text],input[type=search],select{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--field);background:var(--screen)}
+input[type=number]{width:9em}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.work{display:flex;flex-direction:column;gap:12px;padding:12px max(2vw,16px);background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.ttl h1{font-size:32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ttl h1 .logo{width:1.05em;height:1.05em;flex:none}
+/* The name never stands alone: "Subtitle Sync" always goes with "Sabadingo" and says what the app is. */
+.ttl h1 .brand-sub{font:500 16px/1 Inter,system-ui,sans-serif;color:var(--teal);align-self:flex-end;padding-bottom:5px;white-space:nowrap}
+/* Language: the code is visible and, on top of it, invisible, the system picker with the full names. */
+.langw{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;font-weight:600}
+.langw:hover{border-color:var(--mute)}.langw:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.files .langw select{position:absolute;inset:0;width:100%;max-width:none;height:100%;padding:0;opacity:0;cursor:pointer}.langw option{color:var(--ink);background:var(--panel)}
+.files label.btn{margin:0;color:var(--ink);font-size:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.vcol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.screen{position:relative;background:#000;border-radius:10px;aspect-ratio:16/9;overflow:hidden}
+.screen video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+/* Narrow phone in landscape: the header takes half the screen. The name wraps onto two lines, as in portrait, leaving room for the three buttons. */
+@media(max-height:559px) and (orientation:landscape) and (min-width:600px) and (max-width:760px){.work .bar{flex-wrap:nowrap;gap:8px}.work .bar .ttl{flex:1 1 0;min-width:0}.work .bar .files{flex:none}.work .bar h1{gap:0 6px}.ttl h1 .brand-sub{font-size:14px;padding-bottom:3px;flex-basis:100%}}

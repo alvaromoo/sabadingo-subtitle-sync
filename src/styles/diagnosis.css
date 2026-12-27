@@ -1,0 +1,209 @@
+/* The diagnosis box: the whole panel, with its border of light */
+@property --ang{syntax:'<angle>';inherits:true;initial-value:0deg}
+@property --ang2{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --r1{syntax:'<color>';inherits:true;initial-value:#45c4b8}
+@property --r2{syntax:'<color>';inherits:true;initial-value:#4fa8e8}
+@property --r3{syntax:'<color>';inherits:true;initial-value:#8b7ff2}
+:root{--raise:#2a2530;--dim:#6f6779;--a1:#45c4b8;--a2:#4fa8e8;--a3:#8b7ff2;--ease:cubic-bezier(.2,.8,.2,1);--side:cubic-bezier(.7,0,.3,1);--snap:cubic-bezier(.34,1.3,.64,1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pbox{position:relative;isolation:isolate;border-radius:10px;display:flex;flex-direction:column;animation:dgsides 4.8s infinite}
+.pbox>.panel{flex:1}
+.pbox::before,.pring,.pfl,.pgl{content:'';position:absolute;inset:-1px;border-radius:11px;pointer-events:none}
+.pbox::before,.pring,.pfl{padding:2px;inset:-2px;border-radius:12px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);z-index:3}
+.pbox::before,.pgl{background:conic-gradient(from var(--ang),transparent 0deg,var(--a1) 45deg,#bfefff 85deg,var(--a2) 115deg,transparent 160deg,transparent 180deg,var(--a3) 225deg,#d9d3ff 265deg,var(--a2) 295deg,transparent 340deg);opacity:0;transition:opacity .9s}
+.pgl{z-index:-1;filter:blur(18px)}
+.pring{background:conic-gradient(from var(--ang),var(--r1),var(--r2),var(--r3),var(--r2),var(--r1));opacity:.22;transition:opacity .9s,--r1 .9s,--r2 .9s,--r3 .9s}
+.pfl{background:conic-gradient(from var(--ang2),transparent 0deg,#fff 30deg,var(--a1) 70deg,transparent 140deg);opacity:0}
+.pfl.go{animation:dgonce 1s var(--ease) forwards}
+@keyframes dgonce{0%{opacity:1;--ang2:0deg}80%{opacity:1}100%{opacity:0;--ang2:360deg}}
+@keyframes dgsides{0%{--ang:0deg;animation-timing-function:var(--side)}25%{--ang:90deg;animation-timing-function:var(--side)}50%{--ang:180deg;animation-timing-function:var(--side)}75%{--ang:270deg;animation-timing-function:var(--side)}100%{--ang:360deg}}
+@keyframes dghue{50%{filter:hue-rotate(28deg) brightness(1.15)}}
+@keyframes dghueb{50%{filter:blur(18px) hue-rotate(28deg) brightness(1.15);opacity:.35}}
+@keyframes dgbreath{50%{opacity:.55}}
+/* While analyzing, the border of light stays still: animating it took decoding time away from the analysis. */
+.pbox[data-dg=work]{animation:none}
+.pbox[data-dg=work]::before{opacity:1}
+.pbox[data-dg=work] .pgl{opacity:.75}
+.pbox[data-dg=work] .pring{opacity:0}
+.pbox[data-dg=res] .pring{opacity:.85;animation:dgbreath 3.2s ease-in-out infinite}
+.pbox[data-dg=nc] .pring{opacity:.5;--r1:#6f6779;--r2:#8b7ff2;--r3:#6f6779}
+.pbox[data-dg=warn] .pring{opacity:.7;--r1:#e8b04f;--r2:#8b7ff2;--r3:#e8b04f}
+.pbox[data-dg=ok] .pring{opacity:.9;--r1:#45c4b8;--r2:#6fe0d4;--r3:#45c4b8}
+.pbox[data-dg=ok] .pgl{background:var(--teal)}
+.pbox.cele .pgl{animation:dgcele 1.6s ease-out forwards}
+@keyframes dgcele{0%{opacity:0}25%{opacity:.7}100%{opacity:.12}}
+.pbox[data-dg=tool] .pring{opacity:0}
+.work.editing .pbox .pring,.work.editing .pbox::before,.work.editing .pgl{opacity:0!important}
+@media(min-width:900px) and (min-height:560px){.pgl{clip-path:inset(-60px -60px -60px 1px)}}
+.dfiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* In Edit the files aren't hidden: they stay in place, dimmed and locked, so nothing changes position. */
+.dfiles{transition:opacity .25s,filter .25s}
+.work.editing .dfiles{opacity:.38;filter:saturate(.3);pointer-events:none;user-select:none}
+.fchip{position:relative;display:flex;align-items:center;min-height:44px;border-radius:9px;border:1px dashed #4a4353;color:var(--mute);font-size:14px;transition:border-color .2s,background .2s,color .2s,box-shadow .2s}
+.fchip>button.pick{flex:1;min-height:42px;border:0;background:none;color:inherit;justify-content:flex-start;gap:8px;padding:0 4px 0 10px;font-size:14px;text-align:left;overflow:hidden}
+.fchip>button.pick:hover{background:#ffffff08}
+.fchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%}
+/* The name takes the room there is and the extension is never cut off. */
+.fchip .nm.fn{display:flex}.fchip .nm.fn .st{overflow:hidden;text-overflow:ellipsis;min-width:0}.fchip .nm.fn .ex{flex:none}
+.fchip .mt{font-size:12px;color:#958d9f;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fchip .tx{display:flex;flex-direction:column;overflow:hidden;align-items:flex-start;line-height:1.3;min-width:0}
+.fchip svg{width:16px;height:16px;flex:none}
+.fchip.full{border-style:solid;border-color:var(--line);background:var(--raise);color:var(--ink)}
+.fchip .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+.fchip .x{min-height:44px;width:44px;padding:0;border:0;background:none;color:#958d9f;font-size:18px;justify-content:center}
+.fchip .x:hover{color:var(--ink)}
+.fchip.err{border-style:solid;border-color:#e8b04f88;color:#f0c674}.fchip.err .mt{color:#c9a565}
+.fchip.hot{border-style:solid;border-color:var(--teal);box-shadow:0 0 0 3px #45c4b833;color:var(--ink)}
+.drop .fchip.hot{animation:none}
+.dgv{display:grid;grid-template-rows:minmax(110px,1fr) 116px 98px;gap:6px;flex:1;min-height:330px}
+/* The emblem doesn't change size or place between states: the text and the buttons have a fixed height and, if something doesn't fit, it scrolls inside its zone. */
+.dgv>.fz{min-height:0;overflow-y:auto}.dgv>.az{min-height:0;justify-content:flex-end}
+.dgv[hidden],#tool[hidden]{display:none}
+#tool{display:flex;flex-direction:column;gap:12px}
+.tab.show#t-sync{display:flex;flex-direction:column;flex:1}
+.ez{display:grid;place-items:center;container-type:size;min-height:0}
+.emb{width:min(100%,330px,calc(100cqh*1.8));height:auto;overflow:visible;transition:opacity .5s}
+.emb .b{fill:#4a4353;transform-box:fill-box;transform-origin:center;transition:fill .5s,opacity .5s}
+.emb .b.e{fill:transparent;stroke:#6f6779;stroke-width:1;stroke-dasharray:2 2}
+.emb .b.v{fill:#7a7285}
+/* One code for bars, marks and overview: faint gray, no data; dashed outline, needs review;
+   teal, in sync; amber, out of sync. */
+.emb .b.no{fill:#3a3442!important;stroke:none;opacity:.7}
+.emb .b.p{fill:transparent!important;stroke:#a79fb0;stroke-width:1;stroke-dasharray:2 2}
+/* Idle, "distant lights": the bars don't change height; each one fades in and out slowly, at its own pace and out of step. */
+.emb.e-idle .b{animation:dgtw var(--d) ease-in-out infinite;animation-delay:var(--dl);opacity:.45}
+@keyframes dgtw{0%,100%{opacity:.45}14%{opacity:1}42%{opacity:.5}}
+/* The subtitles: the pill fills from the cross outwards when they arrive. */
+.emb .pill{transform-box:fill-box;transform-origin:center;transition:fill .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.emb.nos .pill{transform:scaleX(.04)}
+.emb.reading .b{--d:1.8s}
+.emb .bg{transform-box:view-box;transform-origin:25px 38px;transition:transform .7s var(--ease)}
+.emb .rl{stroke:#3a3442;stroke-width:1;stroke-dasharray:1 3}
+.emb .cx{stroke:var(--mute);stroke-width:1.5;stroke-linecap:round;fill:none;transition:stroke .4s}
+.emb .pg{transition:transform .7s var(--ease),opacity .5s}
+.emb .pill{fill:#4a4353;transition:fill .5s}.emb .pill.v{fill:#7a7285}
+.emb .gh{fill:none;stroke:var(--a2);stroke-width:1.2;stroke-dasharray:3 3;opacity:0;transition:opacity .4s}
+.emb .gh.wait{opacity:.85;stroke:#6f6779}
+.emb.dv .b.e{stroke:var(--teal);filter:drop-shadow(0 0 3px #45c4b8)}
+.emb.ds .gh.wait{stroke:var(--teal);filter:drop-shadow(0 0 3px #45c4b8)}
+.emb .nd{stroke:#e8f7ff;stroke-width:1.5;opacity:0;transition:transform .38s var(--side),opacity .3s;filter:drop-shadow(0 0 4px #4fa8e8)}
+.emb .pulse{fill:none;stroke:var(--teal);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.emb.e-res .gh{opacity:.9}.emb.e-res .pill{fill:#8b7ff2}
+.emb.e-work .nd{opacity:1}.emb.e-work .pg{opacity:.55}.emb.e-work .pill{fill:#6a6176}
+.emb.e-nc .nd{opacity:1;animation:dgblink 1.2s steps(2) infinite}.emb.e-nc .pg{opacity:.45}
+@keyframes dgblink{50%{opacity:.15}}
+.emb.e-ok .pg{transition:transform .7s var(--snap)}.emb.e-ok .pill{fill:var(--teal)}.emb.e-ok .cx{stroke:var(--teal)}
+.cxw{transform-box:fill-box;transform-origin:center}
+.emb.e-merge .cxw{animation:dgmg .5s var(--snap)}.emb.e-merge .pulse{animation:dgpl 1s var(--ease) forwards}
+@keyframes dgmg{40%{transform:scale(1.5)}}@keyframes dgpl{0%{opacity:.8;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+.fz{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.fig{font:600 46px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#d9f4ff,#c9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:10px}
+.fig.t{background:none;color:var(--teal)}.fig.n{background:none;color:var(--ink);font-size:34px}.fig.sm{font-size:34px}.fig.q{background:none;color:#f0c674;font-size:30px}
+.lab{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}.lab.sm{font-size:13px}
+.hint{color:var(--mute);font-size:15px;text-align:center;text-wrap:balance}
+.chk{width:30px;height:30px}.chk path{stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:dgdr .45s .1s ease-out forwards}
+@keyframes dgdr{to{stroke-dashoffset:0}}
+.az{display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.az .row{display:flex;gap:8px;align-items:center}.az .row>*{flex:1}
+.az button{justify-content:center;white-space:nowrap}
+.az .go{background:var(--teal);border-color:var(--teal);color:#06201e;font-weight:600}.az .go:hover{background:#5ad3c7;border-color:#5ad3c7}
+.gst{background:none;border-color:transparent;color:var(--mute)}.gst:hover{background:#ffffff0d;color:var(--ink)}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;align-self:center}.lnk:hover{color:var(--ink)}
+.sgc{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:1.6!important}
+.sgc button{flex:1;border:0;border-radius:0;background:none;font-size:14px;gap:6px;color:var(--mute);padding:8px 6px}
+.sgc button+button{border-left:1px solid var(--line)}
+.sgc button[aria-pressed=true]{background:#4fa8e81f;color:var(--ink)}
+.sgc svg{width:15px;height:15px;flex:none}
+.warn{font-size:13px;color:var(--ink);background:#4fa8e81a;border-radius:20px;padding:3px 10px;margin-top:6px}
+.fz>*,.az>*{animation:dgin .26s var(--ease) both}.fz>:nth-child(2),.az>:nth-child(2){animation-delay:.05s}.fz>:nth-child(3){animation-delay:.1s}
+@keyframes dgin{from{opacity:0;transform:translateY(5px)}}
+.out>*{animation:dgout .14s ease-in forwards!important}@keyframes dgout{to{opacity:0;transform:translateY(-4px)}}
+/* without subtitles there is no mode to change and nothing to undo */
+/* the switch is hidden but keeps its place, so the emblem doesn't move when the subtitles arrive */
+.pbox.nosub .tabrow{visibility:hidden}
+/* With no files, "Try a sample" takes the place reserved for the mode switch, so it's visible on opening on any screen without touching the silhouette or the emblem; when subtitles load, the switch appears right there. */
+.tabrow{position:relative}.smprow{visibility:visible;position:absolute;inset:0;display:flex}.smprow[hidden]{display:none}
+.smprow .smp{flex:1;justify-content:center;gap:8px;background:#ffffff08;color:var(--ink)}.smprow .smp svg{color:var(--teal);width:18px;height:18px}.smprow .smp:hover{background:#ffffff12;border-color:var(--mute)}.pbox.nosub .foot2{display:none}
+/* While the box offers "Download", the header one steps aside without moving anything. */
+#save{transition:opacity .25s,visibility .25s}
+/* The header's "Download" is never visible: only Manual's bottom row and the box after fixing offer it. It remains as the engine of the download. */
+#save{display:none!important}
+/* while the box diagnoses or shows a result, its buttons already offer undo and close */
+.pbox:not([data-dg=tool]) .foot2{display:none}
+/* While analyzing, the switch still works: choosing Manual or Edit cancels the analysis, with mouse and keyboard. */
+.pbox[data-dg=work] .tabrow{opacity:.7;transition:opacity .4s}
+#save:disabled{opacity:.4;cursor:default}#reset:disabled{color:var(--mute);opacity:.6;cursor:default}
+#save.nodl{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.pbox,.pbox::before,.pgl,.pring,.pfl,.emb *,.fz>*,.az>*,.chk path{animation:none!important}.pgl,.pfl{display:none}.chk path{stroke-dashoffset:0}.pbox[data-dg=work]::before{background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a2),var(--a1))}.emb .pg,.emb .nd,.emb .bg,.emb .b{transition:none}}
+
+/* Problems one by one */
+.probs{display:flex;flex-direction:column;gap:6px;width:min(100%,280px)}
+.probs.t1{gap:3px}.probs.t1 .pr{padding-bottom:3px}.probs.t1 .pv{font-size:22px}.probs.t2{gap:1px}.probs.t2 .pr{padding-bottom:2px}.probs.t2 .pv{font-size:19px}.probs.t2 .pk{font-size:13px}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px dashed #3a3442;padding-bottom:5px}
+.pr:last-child{border-bottom:0}
+.probs.vr .pv{font-size:21px}
+.emb .wgh{fill:none;stroke:#6f6779;stroke-width:.7;stroke-dasharray:1.5 1.5;transition:opacity .3s}
+.emb .gcut{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2;opacity:0;transition:opacity .2s}.emb .gcut.on{opacity:.8}
+.pr{transition:opacity .3s,border-color .3s}.pr.now{border-bottom-color:var(--teal)}.pr.now .pk{color:var(--ink)}.pr.done{opacity:.45}
+.pr.done .pk::before{content:'✓ ';color:var(--teal)}
+.pbox.fixing .az button{pointer-events:none}
+.pk{color:var(--mute);font-size:14px;white-space:nowrap}
+.pv{font:600 26px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#d9f4ff,#c9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.hastip{cursor:help;text-decoration:underline dotted #ffffff40;text-underline-offset:6px;text-decoration-thickness:2px;border-radius:6px}
+.fz{position:relative}
+.tipx{position:fixed;z-index:30;left:0;top:0;width:300px;background:#14111a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 14px 34px -10px #000;font-size:13px;text-align:left;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;pointer-events:none}
+.tipx.on{opacity:1;visibility:visible;transition:opacity .18s}
+/* With rows that jump to a subtitle, the open tooltip can be clicked. */
+.tipx.act{pointer-events:auto}.tipx .mvr{width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:6px;min-height:32px;align-items:center}
+.tipx .mvr:hover,.tipx .mvr:focus-visible{background:#ffffff0d}.tipx .mvr span{color:var(--ink)}
+@media(pointer:coarse){.tipx .mvr{min-height:44px}}
+.mvk{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted #ffffff40;text-underline-offset:4px;text-decoration-thickness:1px;border-radius:4px}
+.mvk:hover,.mvk:focus-visible,.mvk[aria-expanded=true]{color:var(--ink)}
+.tipx .tr{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.tipx .tr+.tr{border-top:1px solid #ffffff0d}
+.tipx span{color:var(--mute);white-space:nowrap}
+.tipx .cx{margin:0;line-height:1.45;color:var(--ink)}.tipx .cx b{display:block;margin-bottom:3px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.pk.hastip,.lab.hastip{text-underline-offset:4px;text-decoration-thickness:1px}
+.meta.hastip{text-decoration:none;cursor:pointer;display:block;flex:none;min-height:32px;margin:0 auto 8px;background:none;border:0;font:inherit;font-size:13px;color:#8d8598;padding:3px 8px;border-radius:7px;font-variant-numeric:tabular-nums;transition:color .15s,background .15s}
+.meta.hastip:hover,.meta.hastip:focus-visible{color:var(--ink);background:#ffffff0d}.meta i{font-style:normal;opacity:.5;margin:0 5px}
+@media(pointer:coarse){.meta.hastip{min-height:44px}}
+.tipx .cx b{text-align:left}.tipx .bn{margin:6px 0 0;color:var(--mute);font-size:12.5px;line-height:1.4}.pbox[data-dg=res] #ez,.pbox[data-dg=ok] #ez{cursor:pointer}.emb #wbg:has(.hv) .wb:not(.hv){opacity:.45}
+.tipx .tr.st{flex-direction:column;gap:3px}.tipx .tr.st b{text-align:left;line-height:1.45}.tipx b{font-weight:600;text-align:right}
+.az .lnk.det{flex:none!important;width:36px;height:36px;min-height:0;border-radius:50%;border:1px solid var(--line);text-decoration:none;font:italic 600 15px/1 Georgia,serif;color:var(--mute);display:grid;place-items:center;padding:0}
+.az .lnk.det[aria-expanded=true]{color:var(--ink);border-color:var(--a2)}
+/* Fix: the button that does the magic */
+.az .go.mg{position:relative;isolation:isolate;border:0;color:#071c22;gap:8px;background:linear-gradient(100deg,#45c4b8,#4fa8e8 50%,#8b7ff2 75%,#45c4b8);background-size:300% 100%;animation:mgsh 6s linear infinite;box-shadow:0 8px 24px -8px #4fa8e8cc,inset 0 1px 0 #ffffff55;transition:transform .2s var(--snap),box-shadow .3s,filter .2s}
+.az .go.mg::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,#fff 72%,transparent 88%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.az .go.mg:hover{filter:brightness(1.08);box-shadow:0 10px 30px -8px #8b7ff2ee,inset 0 1px 0 #ffffff66;transform:translateY(-1px)}
+.az .go.mg:active{transform:scale(.97)}
+.az .gst.cmp{border:1px solid var(--line)}.az .go.mg .dli{width:16px;height:16px;flex:none}
+.az .go.mg .spk{width:16px;height:16px;animation:mgtw 2.4s ease-in-out infinite}
+@keyframes mgsh{to{background-position:300% 0}}
+/* Each button has its moment: "Analyze" launches the magic (the full gradient); "Fix", blue, with the gradient in motion and no glow on the border; "Download", flat teal, the color of "In sync". */
+.az .go.mg[data-a=fix]{color:#061a2a;background:linear-gradient(100deg,#4fa8e8,#7cc4f4 50%,#3d8fd0,#4fa8e8);background-size:300% 100%;box-shadow:0 8px 24px -8px #4fa8e8cc,inset 0 1px 0 #ffffff55}
+.az .go.mg[data-a=fix]:hover{box-shadow:0 10px 30px -8px #4fa8e8ee,inset 0 1px 0 #ffffff66}
+.az .go.mg[data-a=fix]::before,.az .go.mg[data-a=dl]::before{display:none}
+.az .go.mg[data-a=dl]{color:#06201e;background:var(--teal);animation:none;box-shadow:0 8px 24px -10px #45c4b8cc,inset 0 1px 0 #ffffff55}
+.az .go.mg[data-a=dl]:hover{background:#5ad3c7;box-shadow:0 10px 28px -10px #45c4b8ee,inset 0 1px 0 #ffffff66}
+@keyframes mgtw{50%{transform:rotate(18deg) scale(1.15);opacity:.8}}
+/* One bar per section: they appear in movie order and make room for the new ones. */
+.emb .wb{transition:fill .45s,stroke .3s,opacity .3s}
+/* a pending section: a dot with a faint fill, easy to see even if small */
+.emb .wb.p{fill:#5a5363;stroke:none}
+.emb .wb.cur{fill:var(--a2);animation:dgbreath .8s ease-in-out infinite}
+.emb .wb.rv{fill:#f2b84b26;stroke:var(--amb);stroke-width:1.1}
+.az .gst.bd{border:1px solid var(--line);color:var(--ink)}
+.az .gst.bd svg{width:16px;height:16px}
+.az .gst.smp{gap:8px;background:#ffffff08}.az .gst.smp svg{color:var(--teal);width:18px;height:18px}.az .gst.smp:hover{background:#ffffff12;border-color:var(--mute)}
+.cb.rv{box-shadow:inset 0 0 0 1.5px var(--amb)}
+.emb .wb.ok{fill:var(--teal)}.emb .wb.off{fill:var(--amb)}.emb .wb.no{fill:#3a3442;opacity:.7}
+/* What was fixed separately (a local offset, a jump), in light teal: visible after fixing, and "View fix" goes to it. */
+.emb .wb.ok.fx{fill:var(--tl);filter:drop-shadow(0 0 3px #7de6db99)}.emb .gcut.fx{stroke:var(--tl);opacity:.85}
+.emb.seeing .wb:not(.see),.emb.seeing .gcut.fx:not(.see){opacity:.35}.emb .gcut.fx.see{opacity:1;stroke-width:1.4}
+.cb.fx{box-shadow:inset 0 0 0 1.5px var(--tl)}.fxm{position:absolute;top:28px;bottom:2px;border-left:2px dashed var(--tl);pointer-events:none}
+.fxb{position:absolute;top:24px;height:6px;border:1.5px solid var(--tl);border-bottom:0;border-radius:2px 2px 0 0;pointer-events:none}
+.az .fxs{display:flex}.az .fxs>*{flex:1}
+.az .fxst{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
+.az .fxst button{flex:none;width:44px;min-height:42px;background:none;border:0;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;border-radius:9px}.az .fxst span{font-size:15px}
+
+@media(prefers-reduced-motion:reduce){.az .go.mg,.az .go.mg .spk,.emb .wb{animation:none!important}}
+

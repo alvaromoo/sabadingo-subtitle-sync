@@ -1,0 +1,23 @@
+{
+  "name": "sabadingo-subtitle-sync",
+  "version": "1.0.0",
+  "description": "Find out why subtitles are out of sync and fix them, in the browser. No uploads.",
+  "license": "AGPL-3.0-or-later",
+  "author": "Álvaro Moreno García",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "test": "npm run check && npm run test:unit && npm run test:i18n && npm run test:e2e && npm run test:diagnosis",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:i18n": "node tests/i18n.js",
+    "test:e2e": "node tests/e2e.js",
+    "test:diagnosis": "node tests/diagnosis.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

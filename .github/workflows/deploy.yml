@@ -1,0 +1,76 @@
+# Publishes a version of main to production, by hand: Actions > Deploy > Run workflow.
+# Merging doesn't publish anything. To go back to an earlier version, run it with that version's tag.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Tag (v1.0.0) or full SHA of a commit in main
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find the commit
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          if [[ "$TARGET" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            sha="$(git rev-parse -q --verify "refs/tags/$TARGET^{commit}")" || fail "There is no tag $TARGET."
+          elif [[ "$TARGET" =~ ^[0-9a-f]{40}$ ]]; then
+            sha="$(git rev-parse -q --verify "$TARGET^{commit}")" || fail "There is no commit $TARGET."
+          else
+            fail "“$TARGET” is neither a tag like v1.0.0 nor a full SHA."
+          fi
+          git merge-base --is-ancestor "$sha" origin/main || fail "$sha is not in main."
+          git checkout -q --detach "$sha"
+          echo "Publishing $TARGET ($sha)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check that the page is up to date
+        run: npm run check
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+      - name: Check that the site serves this version
+        env:
+          SITE: ${{ steps.pages.outputs.page_url }}
+        run: |
+          for try in {1..12}; do
+            if curl -fsSL -o served.html "$SITE?$GITHUB_RUN_ID-$try" && cmp -s served.html site/index.html; then
+              echo "$SITE is up to date" >> "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$SITE doesn't serve this version."; exit 1

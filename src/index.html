@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabadingo Subtitle Sync</title>
+<meta name="description" content="Get subtitles back in sync with your movie: it finds what’s off and fixes it for you.">
+<link rel="canonical" href="https://alvaromoo.github.io/sabadingo-subtitle-sync/">
+<meta name="theme-color" content="#16131a">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sabadingo Subtitle Sync">
+<meta property="og:title" content="Sabadingo Subtitle Sync">
+<meta property="og:description" content="Get subtitles back in sync with your movie: it finds what’s off and fixes it for you.">
+<meta property="og:url" content="https://alvaromoo.github.io/sabadingo-subtitle-sync/">
+<meta property="og:image" content="https://alvaromoo.github.io/sabadingo-subtitle-sync/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Sabadingo Subtitle Sync symbol: three rounded horizontal bars, like subtitles on a timeline, the last one split in two and shifted to the right. The name is below.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* build:styles */
+</style>
+</head>
+<body>
+<div class="work" id="work">
+  <header class="bar">
+    <div class="ttl">
+      <h1><svg class="logo" viewBox="4 4 56 56" aria-hidden="true"><rect x="8" y="12" width="36" height="12" rx="6" fill="#45c4b8"/><rect x="8" y="28" width="48" height="12" rx="6" fill="#4fa8e8"/><rect x="20" y="44" width="16" height="12" rx="6" fill="#8b7ff2"/><rect x="40" y="44" width="16" height="12" rx="6" fill="#8b7ff2"/></svg>Sabadingo <span class="brand-sub">Subtitle Sync</span></h1>
+      <p class="mute small" hidden><span id="fileinfo"></span><span id="vidinfo"></span></p>
+    </div>
+    <div class="files">
+      <button class="main" id="save" data-i18n="download"></button>
+      <span class="optw" id="optw"><button class="ic" id="opts" aria-expanded="false" aria-controls="optbox" data-i18n-title="optionsTitle" data-i18n-label="optionsTitle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.5 7.5 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.4L6.4 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.4zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button><span class="optbox" id="optbox" hidden>
+          <label class="small mute" for="enc" data-i18n="encoding"></label>
+      <select id="enc" data-i18n-label="encoding" data-i18n-title="encoding">
+        <option value="auto" data-i18n="encodingAuto"></option>
+        <option value="utf-8">UTF-8</option>
+        <option value="windows-1252">Windows-1252</option>
+        <option value="iso-8859-15">ISO-8859-15</option>
+        <option value="iso-8859-1">ISO-8859-1</option>
+      </select>
+          <label class="small mute" for="fmt" data-i18n="formatLabel"></label>
+      <select id="fmt" data-i18n-label="formatTitle" data-i18n-title="formatTitle"><option value="same" data-i18n="formatSame"></option><option value="srt">SRT</option><option value="vtt">VTT</option></select>
+          <span class="small mute" data-i18n="utf8Note"></span>
+          <button id="copy" class="optcopy" data-i18n-title="copyTitle" data-i18n="copy"></button>
+        </span></span>
+      <span class="langw"><span id="langNow" aria-hidden="true"></span><select id="lang" data-i18n-title="language" data-i18n-label="language"></select></span>
+      <button class="ic" id="keys" aria-expanded="false" aria-controls="keyhelp" data-i18n-title="shortcutsTitle" data-i18n-label="shortcuts">?</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="vcol">
+      <div class="screen" id="screen">
+        <div class="ph" id="ph"><button type="button" class="phv" data-pick="v" data-i18n-label="pickVideo"></button><button type="button" class="phs" data-pick="s" data-i18n-label="pickSubs"><span class="fl"></span></button></div>
+        <video id="vid" hidden playsinline></video>
+        <div class="sub" id="sub"></div>
+        <div class="pmb" id="pmb" role="toolbar" data-i18n-label="moviePlayback">
+          <button type="button" class="ic" id="pmPrev" data-i18n-title="prevSubTitle" data-i18n-label="prevSub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+          <button type="button" class="ic" id="pmPlay" data-i18n-label="play"></button>
+          <button type="button" class="ic" id="pmNext" data-i18n-title="nextSubTitle" data-i18n-label="nextSub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+          <input type="range" id="pmSeek" min="0" max="1000" step="1" value="0" data-i18n-label="moviePosition">
+          <div class="pmtip" id="pmTip" hidden></div>
+          <span class="pmt" id="pmT"></span>
+          <span class="pmbr" aria-hidden="true"></span>
+          <button type="button" class="ic" id="pmMute" data-i18n-label="mute" aria-pressed="false"></button>
+          <button type="button" class="pmaa" id="pmAa" aria-expanded="false" aria-controls="pmo" data-i18n-title="subStyle">Aa</button>
+          <div class="pmo" id="pmo" hidden role="group" data-i18n-label="subStyle"></div>
+          <button type="button" class="pmed" id="pmEd" data-i18n-title="backToEditor" data-i18n="editor"></button>
+          <button type="button" class="ic" id="pmX" data-i18n-title="exitFilmTitle" data-i18n-label="exitFilm"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 16h3v3h2v-5H5zm3-8H5v2h5V5H8zm6 11h2v-3h3v-2h-5zm2-11V5h-2v5h5V8z"/></svg></button>
+        </div>
+        <div class="ab" id="ab" role="radiogroup" data-i18n-label="compare" hidden><button type="button" role="radio" data-ab="0" aria-checked="false" data-i18n-title="originalTitle" data-i18n="original"></button><button type="button" role="radio" data-ab="1" aria-checked="true" data-i18n-title="syncedTitle" data-i18n="synced"></button></div>
+      </div>
+      <div class="transport" role="toolbar" data-i18n-label="playback">
+        <button class="ic" id="bPrev" data-i18n-title="prevSubTitle" data-i18n-label="prevSub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="ic" id="bBack" data-i18n-title="prevFrameTitle" data-i18n-label="prevFrame"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+        <button class="ic play" id="bPlay" data-i18n-title="playTitle" data-i18n-label="play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <button class="ic" id="bFwd" data-i18n-title="nextFrameTitle" data-i18n-label="nextFrame"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+        <button class="ic" id="bNext" data-i18n-title="nextSubTitle" data-i18n-label="nextSub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
+        <span class="tc"><span id="tc">00:00:00,000</span> <span class="mute">/ <span id="dur">00:00:00,000</span></span></span>
+        <span class="rate" id="rate"></span>
+        <span class="grow"></span>
+        <button class="ic" id="bMute" data-i18n-title="muteTitle" data-i18n-label="mute" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <input type="range" id="vol" min="0" max="1" step="0.05" value="1" data-i18n-label="volume">
+        <button class="ic" id="bPm" data-i18n-title="watchTitle" data-i18n-label="watch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg></button>
+        <button class="ic" id="bFs" data-i18n-title="fullscreenTitle" data-i18n-label="fullscreen" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg></button>
+      </div>
+    </div>
+
+    <!-- The timeline comes before the panel, so the keyboard order is video, timeline, panel. -->
+  <div class="tlzone">
+<div class="tlw" id="tlw" data-i18n-label="timeline">
+      <div class="tli" id="tli"><div class="rul" id="rul"></div><div id="orig"></div><canvas class="wave" id="wave"></canvas><div class="wl" id="wl" data-i18n="audioNone"></div><div id="trk"></div><div class="drg" id="drg" hidden></div><div class="gd" id="gd" hidden></div><div class="phd" id="phd"></div></div>
+    </div>
+    <div class="ovrow"><div class="ov" id="ov" data-i18n-title="overviewTitle"><canvas id="ovc"></canvas><canvas id="ovd"></canvas><div class="ovw" id="ovw"><span class="g" data-g="l"></span><span class="g" data-g="r"></span></div><div class="ovp" id="ovp"></div></div><span class="zctl">
+        <span class="small mute" id="wstat"></span>
+        <span class="small mute" id="zlab"></span>
+        <button id="zout" data-i18n-label="zoomOut" data-i18n-title="zoomOut"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <button id="zin" data-i18n-label="zoomIn" data-i18n-title="zoomIn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 8h7M8 4.5v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <button id="zfit" data-i18n-title="zoomFitTitle" data-i18n="zoomFit"></button>
+      </span></div>
+  </div>
+
+      <div class="pbox" id="pbox" data-dg="idle"><div class="pgl"></div><div class="pring"></div><div class="pfl" id="pfl"></div>
+      <section class="panel" data-i18n-label="panel">
+        <div class="phead">
+        <div class="dfiles" id="dfiles"></div>
+        <input type="file" id="fsub" class="sr" tabindex="-1" aria-hidden="true" accept=".srt,.vtt,text/vtt,application/x-subrip,.txt">
+        <input type="file" id="fvid" class="sr" tabindex="-1" aria-hidden="true" accept="video/*,.mkv">
+        <div class="tabrow"><div class="sw" id="sw" role="radiogroup" data-i18n-label="mode" data-m="auto">
+          <span class="sw-clip" aria-hidden="true"><span class="sw-ind" id="swInd"></span></span>
+          <button type="button" class="sw-o" role="radio" data-wm="auto" aria-checked="true" data-i18n-title="autoTitle"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span class="lb" data-i18n="auto"></span></button>
+          <button type="button" class="sw-o" role="radio" data-wm="man" aria-checked="false" tabindex="-1" data-i18n-title="manualTitle"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lb" data-i18n="manual"></span></button>
+          <button type="button" class="sw-o" role="radio" data-wm="edit" aria-checked="false" tabindex="-1" data-i18n-title="editTitle"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span class="lb" data-i18n="edit"></span><span class="swn" id="edTabN" aria-hidden="true"></span></button>
+        </div><div class="smprow" id="smpRow" hidden></div></div>
+        </div>
+        <div class="edhead" id="edHead" hidden><span class="edtag"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 17.2V21h3.8l11-11-3.8-3.8zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z"/></svg> <span data-i18n="editMode"></span><span class="small" id="edCount"></span></span><span class="edact"><button class="main" id="edDone" data-i18n-title="editDoneTitle" data-i18n="editDone"></button></span></div>
+
+        <div class="tab show" id="t-sync">
+          <div class="dgv" id="dgv"><div class="ez" id="ez"></div><div class="fz" id="fz"></div><div class="az" id="az"></div></div>
+          <div id="tool" hidden>
+          <div class="offrow"><input id="offin" class="bigin" inputmode="decimal" autocomplete="off" data-i18n-label="offset" data-i18n-title="offsetTitle"><span class="small mute" id="offnote"></span><span class="dgok" id="dgMark" data-i18n-title="diagnosisApplied" hidden>✓</span><button id="dgGo" class="ic" disabled data-i18n-title="analyzeNeedsVideo" data-i18n-label="analyze"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 10h2v4H3zm4-4h2v12H7zm4-3h2v18h-2zm4 5h2v8h-2zm4 3h2v2h-2z"/></svg></button></div>
+          <div class="nudge" id="nudge" role="group" data-i18n-label="nudgeTitle">
+            <button data-d="-1000">−1</button><button data-d="-500">−0.5</button><button data-d="-100">−0.1</button>
+            <button data-d="100">+0.1</button><button data-d="500">+0.5</button><button data-d="1000">+1</button>
+          </div>
+          <div class="scrow" id="scrow" hidden><button type="button" class="btn smDone" id="smDone" data-i18n="done"></button><span class="small mute mvl" data-i18n="moveLabel"></span><span class="scope" id="scope" role="radiogroup" data-i18n-label="whatMoves">
+  <button type="button" role="radio" data-sc="all" data-i18n-title="scopeAllTitle"><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><rect x="0" y="3" width="5" height="8" rx="1.5"/><rect x="8.5" y="3" width="5" height="8" rx="1.5"/><rect x="17" y="3" width="5" height="8" rx="1.5"/></svg><span data-i18n="scopeAll"></span></button>
+  <button type="button" role="radio" data-sc="from" data-i18n-title="scopeFromTitle"><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><rect x="0" y="3" width="5" height="8" rx="1.5" opacity=".35"/><rect x="8.5" y="3" width="5" height="8" rx="1.5"/><rect x="17" y="3" width="5" height="8" rx="1.5"/></svg><span data-i18n="scopeFrom"></span></button>
+  <button type="button" role="radio" data-sc="one" data-i18n-title="scopeOneTitle"><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><rect x="0" y="3" width="5" height="8" rx="1.5" opacity=".35"/><rect x="8.5" y="3" width="5" height="8" rx="1.5"/><rect x="17" y="3" width="5" height="8" rx="1.5" opacity=".35"/></svg><span data-i18n="scopeOne"></span></button>
+</span><span class="mvt" id="mvt"></span><span class="sr" id="scLive" aria-live="polite"></span></div>
+          <div class="lnb" id="rvBox" role="group" data-i18n-label="sectionReview" hidden><div class="inl"><strong data-i18n="sectionReview"></strong><button type="button" id="rvGo" data-i18n-title="sectionGoTitle"></button><button type="button" id="rvEnd" data-i18n-title="reviewEndTitle" data-i18n="done"></button></div><div class="inl" id="rvNav"><button type="button" id="rvPrev" data-i18n-label="sectionPrev" data-i18n-title="sectionPrev">‹</button><span class="small mute" id="rvT"></span><button type="button" id="rvNext" data-i18n-label="sectionNext" data-i18n-title="sectionNext">›</button></div></div>
+          <div class="lnb" id="lnBox" hidden>
+            <div class="inl"><strong id="lnN"></strong><button id="lnPin" data-i18n-title="pinHereTitle" data-i18n="pinHere"></button><button id="lnBack" hidden data-i18n-title="unpinTitle" data-i18n="unpin"></button><button id="lnAdd" class="sr srb" data-i18n="addNext"></button><span class="small mute lnx" id="lnTx"></span></div>
+            <div class="lng">
+              <label for="lnS" data-i18n="start"></label><input type="text" id="lnS" inputmode="text" enterkeyhint="done" autocomplete="off"><button data-ln="s" data-i18n-label="nowStart" data-i18n-title="nowStartTitle" data-i18n="now"></button>
+              <label for="lnE" data-i18n="end"></label><input type="text" id="lnE" inputmode="text" enterkeyhint="done" autocomplete="off"><button data-ln="e" data-i18n-label="nowEnd" data-i18n-title="nowEndTitle" data-i18n="now"></button>
+            </div>
+          </div>
+                    <div id="pts" class="aps"></div>
+          </div>
+        </div>
+
+        <div class="tab" id="t-fps">
+          <div class="pt">
+            <div class="inl"><strong data-i18n="video"></strong><span class="big" id="vfBig"><b>23.976</b> fps</span><span class="small mute" id="vfSrc" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="vfEdit" aria-expanded="false" data-i18n="change"></button></div>
+            <div id="vfPick" hidden><select id="fTo" data-i18n-label="videoRate"></select></div>
+          </div>
+          <p data-i18n-title="subsRateTitle"><strong data-i18n="subtitles"></strong> <span class="small mute" id="fpsNote" hidden data-i18n="rateLocked"></span></p>
+          <div class="chips" id="sfChips"></div>
+        </div>
+
+        <div class="tab" id="t-edit">
+          <div class="gtool" id="gTool">
+            <div class="gbar" id="gBar">
+              <div class="gsr" id="gSr" role="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20"/></svg><input type="search" id="frQ" data-i18n-placeholder="find" data-i18n-label="findLabel" autocomplete="off"><span class="gpos" id="gPos" aria-live="polite"></span><button type="button" class="ic gq" id="gPrev" data-i18n-title="findPrevTitle" data-i18n-label="findPrev"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.4 15.4 12 10.8l4.6 4.6L18 14l-6-6-6 6z"/></svg></button><button type="button" class="ic gq" id="gNext" data-i18n-title="findNextTitle" data-i18n-label="findNext"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button><button type="button" class="ic gq" id="gRepT" aria-pressed="false" aria-controls="gRep" data-i18n-title="replace" data-i18n-label="replace"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 7h11l-3-3 1.4-1.4L19 8l-5.6 5.4L12 12l3-3H4zm16 10H9l3 3-1.4 1.4L5 16l5.6-5.4L12 12l-3 3h11z"/></svg></button><button type="button" class="gch" id="gCh" aria-pressed="false" hidden data-i18n-title="changedTitle"></button></div>
+              <button id="edAdd" data-i18n-title="newSubTitle" data-i18n="newSub"></button>
+              <button type="button" class="lnow" id="gNow" hidden data-i18n-title="goToCurrent" data-i18n-label="goToCurrent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.9 3A9 9 0 0 0 13 3.1V1h-2v2.1A9 9 0 0 0 3.1 11H1v2h2.1a9 9 0 0 0 7.9 7.9V23h2v-2.1a9 9 0 0 0 7.9-7.9H23v-2zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><span data-i18n="goToCurrent"></span></button>
+            </div>
+            <div class="grep" id="gRep" hidden><input type="text" id="frR" data-i18n-placeholder="replaceWith" data-i18n-label="replaceWith" autocomplete="off"><button id="frOne" disabled data-i18n-title="replaceTitle" data-i18n="replace"></button><button id="frAll" disabled data-i18n="replaceAll"></button></div>
+          </div>
+          <div class="guion" id="guion" role="list" data-i18n-label="script" tabindex="0"></div>
+        </div>
+
+        <div class="foot2">
+          <span class="small mute" id="state"></span>
+          <button class="ic" id="undo" data-i18n-title="undoTitle" data-i18n-label="undo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.5 8c-2.6 0-5 1-6.9 2.6L2 7v9h9l-3.6-3.6A8 8 0 0 1 20.1 16l2.4-.8A10.5 10.5 0 0 0 12.5 8z"/></svg></button>
+          <button id="reset" data-i18n-title="resetTitle" data-i18n="reset"></button>
+          <button id="edDrop" hidden data-i18n-title="dropChangesTitle" data-i18n="dropChanges"></button>
+  <button type="button" class="go dlm" id="dlMan" hidden data-i18n-title="downloadSyncedTitle"><svg class="dli" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="download"></span></button>
+        </div>
+      </section>
+      </div>
+  </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="sr" id="tlive" role="status"></div>
+  <div class="sr" id="talert" role="alert"></div>
+  <div class="sr" id="dglive" aria-live="polite"></div>
+  <div class="keyhelp" id="keyhelp" hidden role="dialog" data-i18n-label="shortcuts" tabindex="-1">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0" data-i18n="shortcuts"></h2><button id="keysX" data-i18n="close"></button></div>
+    <p class="small mute" data-i18n="shortcutsNote"></p>
+    <p class="small mute legal"><span data-i18n="freeSoftware"></span> <a href="https://github.com/alvaromoo/sabadingo-subtitle-sync" target="_blank" rel="noopener" data-i18n="sourceCode"></a> · <a href="https://github.com/alvaromoo/sabadingo-subtitle-sync/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a><span class="cr">© 2026 Álvaro Moreno García</span></p>
+    <!-- Explicit roles: on phones the cells are displayed as blocks and, without them, the browser stops exposing the table to screen readers (measured in Chromium; Safari does the same with VoiceOver). -->
+    <table role="table" data-i18n-label="shortcuts">
+      <tbody id="keyrows" role="rowgroup"></tbody>
+    </table>
+  </div>
+</div>
+
+
+<script>
+{
+/* build:app */
+}
+</script>
+</body>
+</html>

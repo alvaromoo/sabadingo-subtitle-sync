@@ -1,0 +1,34 @@
+/* Movie view: the editor's own full screen, with just the video and its subtitles, like a player. */
+.work.film>.bar,.work.film .tlzone,.work.film .stage>.pbox,.work.film .transport{display:none!important}
+.work.film:not(:fullscreen){position:fixed;inset:0;z-index:50;height:100dvh;width:100vw}
+.work.film{display:flex;flex-direction:column;padding:0;gap:0;background:#000;border:0}
+.work.film .stage{display:flex;flex:1;min-height:0}.work.film .vcol{flex:1;display:flex;flex-direction:column;min-height:0;margin:0}
+.work.film .vcol .screen{flex:1;min-height:0;aspect-ratio:auto;border-radius:0}
+.work.film .ab,.work.film .ph{display:none!important}
+.work.film .sub{font-size:clamp(20px,3.3vw,54px);bottom:7%;transition:bottom .2s}
+.work.film.filmui .sub{bottom:calc(7% + 56px)}
+.work.film:not(.filmui) .screen{cursor:none}
+.pmb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:28px 18px 14px;background:linear-gradient(transparent,#000c);opacity:0;pointer-events:none;transition:opacity .2s}
+.work.film.filmui .pmb{opacity:1;pointer-events:auto}
+.work:not(.film) .pmb{visibility:hidden}
+.pmb .ic{min-width:44px}
+@media(max-width:520px){.work .pmb{flex-wrap:wrap;row-gap:4px;gap:6px;padding:24px 12px 12px}.work .pmb input[type=range]{order:-3;flex:1 1 0}.work .pmb .pmt{order:-2;flex:none;font-size:13px}.work .pmb .pmbr{display:block;order:-1;flex:0 0 100%;height:0}.work .pmb .ic{min-width:40px;width:40px}.work .pmb #pmMute{display:none}.work .pmb #pmAa{margin-left:auto}.work.film.filmui .sub{bottom:calc(7% + 104px)}}
+.pmb .ic{color:#fff}.pmb input[type=range]{flex:1;min-width:60px;height:28px;margin:0;accent-color:var(--teal);cursor:pointer}
+.pmtip{position:absolute;bottom:calc(100% - 22px);transform:translateX(-50%);padding:4px 9px;border-radius:6px;background:#15131bf2;border:1px solid #ffffff22;color:#e9e4ef;font:13px/1.35 Inter,system-ui,sans-serif;pointer-events:none;white-space:nowrap;max-width:min(380px,80vw);overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.pmtip b{color:#fff;font-weight:600}.pmtip[hidden]{display:none}
+.pmbr{display:none}.pmb .pmt{font-variant-numeric:tabular-nums;color:#e9e4ef;font-size:14px;white-space:nowrap}
+.pmb .pmed{font-size:14px;padding:6px 12px}
+@container (max-width:520px){#bMute{display:none}}
+@container (max-width:420px){#bBack,#bFwd{display:none}}
+/* How subtitles look in the movie: font, size, background, color and position, in the "Aa" menu. */
+.work.film .sub{font-family:var(--pmf,inherit);font-size:calc(clamp(20px,3.3vw,54px)*var(--pms,1))}
+.work.film[data-pmbg=outline] .sub{text-shadow:none;-webkit-text-stroke:.14em #000;paint-order:stroke fill}
+.work.film[data-pmbg=box] .sub,.work.film[data-pmbg=solid] .sub,.work.film[data-pmbg=auto].pmbright .sub{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:90%;padding:.08em .45em;border-radius:.2em;background:#000000a6;text-shadow:none}
+.work.film[data-pmbg=solid] .sub{background:#000}
+.work.film .sub:empty{background:none!important}
+.work.film[data-pmc=yellow] .sub{color:#ffe14d}
+.work.film[data-pmp=top] .sub,.work.film.filmui[data-pmp=top] .sub{bottom:auto;top:6%}
+.pmaa{font:600 15px Inter,system-ui,sans-serif;min-width:44px}
+.pmo{position:absolute;right:16px;bottom:calc(100% + 8px);width:min(340px,calc(100% - 32px));max-height:70vh;overflow:auto;padding:14px;border-radius:12px;background:#15131bf2;border:1px solid #ffffff22;color:#e9e4ef;font-size:13px;display:grid;gap:10px;z-index:5}
+.pmo[hidden]{display:none}.pmo b{display:block;font-weight:600;margin-bottom:5px;color:#fff}
+.pmo .seg{display:flex;flex-wrap:wrap;gap:4px}.pmo .seg button{flex:1 1 auto;min-height:36px;padding:4px 8px;font-size:13px}
+.pmo .seg button[aria-pressed=true]{border-color:var(--teal);color:#fff;background:#7de6db1f}

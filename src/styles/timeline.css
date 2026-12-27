@@ -1,0 +1,25 @@
+/* Guide for the edge being moved: where it falls on the ruler and the waveform */
+.gd{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--ink);opacity:.85;pointer-events:none;z-index:2}
+.rul{cursor:ew-resize}
+.cb{cursor:ew-resize;touch-action:pan-y}
+.tlw,.gl{-webkit-touch-callout:none}@media(pointer:coarse){.gl{user-select:none;-webkit-user-select:none}.gl .gtx{user-select:text;-webkit-user-select:text}}
+.lp{animation:lp .18s ease-out}@keyframes lp{40%{filter:brightness(1.7)}}@media(prefers-reduced-motion:reduce){.lp{animation:none}}
+.selbar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:12px;background:var(--raise);border:1px solid var(--line);box-shadow:0 6px 24px #000c;font-size:14px}
+.selbar[hidden]{display:none}.selbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.selbar button{min-height:44px;padding:0 12px;white-space:nowrap;flex:none}
+@media not (pointer:coarse){.selbar{display:none}}
+/* No double-tap zoom on the controls: iOS does it even with a device-width viewport. Pinch zoom still works,
+   and the custom gestures (pan-y on blocks and ruler, none on the overview) don't change: the effective value is the intersection. */
+button,.btn,select,label,a[href],[role=radio],[role=tab],.tlw,#pmSeek,#vol{touch-action:manipulation}
+/* On touch, swiping vertically scrolls the page; horizontally, the ruler moves the playhead. */
+#rul{touch-action:pan-y}
+.cb.anc{border:2px solid var(--ink)}
+.cb.sel{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--bg);z-index:1}
+/* A selected range: the others in the range, with a thinner outline. */
+.cb.grp{box-shadow:0 0 0 2px #e9e4ef99,0 0 0 3px var(--bg)}
+.cb.drag{box-shadow:0 0 0 2px var(--red)}
+/* Outside Manual a tap selects and the selection is what gets dragged: the pointing hand, and the grabbing one on the selection. */
+.tlw.loose .cb{cursor:pointer}.tlw.loose:not(.abA) .cb.sel,.tlw.loose:not(.abA) .cb.grp{cursor:grab}.tlw.loose .cb.drag{cursor:grabbing}
+.drg{position:absolute;top:52px;z-index:3;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:3px 7px;border-radius:5px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+:root{--amb:#f2b84b}
+.tabrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.tabrow .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
