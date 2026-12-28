@@ -21,6 +21,12 @@ The maintainer may ask for changes, adjust the proposal or turn it down, and wil
 
 By sending a change you agree to publish it under the [license of the project](LICENSE), AGPL-3.0 or later. You keep the copyright of what you write.
 
+## AI-assisted development
+
+Most of the code is written by AI agents (Claude Code) from the maintainer's requests. The maintainer decides what the app does, reviews every change and is the only one who merges.
+
+You're welcome to use AI tools too. The same rules apply, and you answer for what you send: read it and try it before opening a pull request.
+
 ## Working on the code
 
 You need Node 22.12 or later.
