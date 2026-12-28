@@ -1,5 +1,9 @@
 # Sabadingo Subtitle Sync
 
+[![Checks](https://github.com/alvaromoo/sabadingo-subtitle-sync/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/alvaromoo/sabadingo-subtitle-sync/actions/workflows/checks.yml)
+[![Latest release](https://img.shields.io/github/v/release/alvaromoo/sabadingo-subtitle-sync)](https://github.com/alvaromoo/sabadingo-subtitle-sync/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/github/license/alvaromoo/sabadingo-subtitle-sync)](LICENSE)
+
 Find out why subtitles are out of sync with a movie, and fix them, right in your browser. The video and the subtitles never leave your computer.
 
 **[Open the app](https://alvaromoo.github.io/sabadingo-subtitle-sync/)** · [Report a bug](../../issues/new?template=bug.yml) · [Suggest an idea](../../issues/new?template=idea.yml)
@@ -18,14 +22,25 @@ Find out why subtitles are out of sync with a movie, and fix them, right in your
 
 The app is a single static page with no server, no accounts and no tracking, and it asks nothing of third parties. Your files are read in the browser and stay there.
 
+## Under the hood
+
+- **One HTML file, no runtime dependencies.** A small Node script joins the styles, texts and code in `src/` into the page that is published. Playwright, for the tests, is the only development dependency.
+- **Its own MP4/MOV reader.** It reads just the movie header to get the exact frame rate and to find each audio sample in the file, without loading the whole movie.
+- **Audio decoded on demand.** For MP4 and MOV, [WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API) decodes only the 5-second blocks that are needed, in up to four Web Workers, and on the main thread if they fail.
+- **A diagnosis that can say no.** It compares the speech with the subtitle times in several sections of the movie, looks for the simplest explanation that fits them (an offset, a frame rate conversion, timing jumps or a drift) and offers no fix if the subtitles are for another movie.
+- **Tested from the core to the screen.** Unit tests for the modules that don't touch the page, browser tests for the interface and both languages, and the diagnosis on made-up movies with known errors.
+
+[docs/architecture.md](docs/architecture.md) has the details.
+
 ## Run it on your computer
 
-Download [`site/`](site) and open `site/index.html`. There is nothing to install.
+Clone the repository, or [download it as a ZIP](https://github.com/alvaromoo/sabadingo-subtitle-sync/archive/refs/heads/main.zip) and unzip it, then open `site/index.html` in your browser. There is nothing to install.
 
 To change the code you need Node 22.12 or later:
 
 ```bash
 npm ci
+npx playwright install chromium   # the browser the tests run in
 npm run build
 npm test
 ```
