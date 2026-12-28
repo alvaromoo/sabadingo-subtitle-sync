@@ -32,6 +32,18 @@ The app is a single static page with no server, no accounts and no tracking, and
 
 [docs/architecture.md](docs/architecture.md) has the details.
 
+## How this was built
+
+I once had subtitles I couldn't sync: other subtitle files didn't work, and neither did shifting them by a fixed amount. So I built my own tool. What started as a quick fix for myself grew one feature at a time.
+
+**Design.** I decided what it does and how it behaves. I wanted it to work like a video editor, with a waveform, a timeline, editing shortcuts and different modes. Instead of a spinner, I wanted the analysis animation to explain what is happening: it shows each section being measured and what came out of it.
+
+**Code.** AI agents (Claude Code) wrote the code from my requests and suggested improvements. The decision that mattered most was about speed: the first version was slow to analyze a movie, so I asked for options. One was decoding MP4 and MOV audio with WebCodecs. The agents didn't recommend it: it meant more complex code, and the app was then little more than a personal tool. I chose it anyway, to build the app to a professional standard, and analysis times dropped a lot. Later work built on it: spreading the decoding across up to four Web Workers (four [gained 45% on a real movie](src/app/audio.js)).
+
+**Testing.** [Automated tests](tests) run on every pull request, including the [diagnosis on made-up movies](tests/diagnosis.js) with known errors. Made-up movies aren't enough, so the agents also worked with a few real cases kept on my computer, and I tried the app on real movies. Some of what the diagnosis detects came out of that. When one movie kept giving poor results, I synced the failing section by hand, and we used the out-of-sync and hand-synced subtitles as a reference to improve the app. The repository has scripts to run the diagnosis on [real audio](tests/diagnosis-real.js) and [real movies](tests/real-movies.js), but no movie or subtitle files.
+
+**Review.** Changes reach me as pull requests. I read the code and try how it behaves, ask for another round when something was misunderstood or could be better, and I'm the one who merges.
+
 ## Run it on your computer
 
 Clone the repository, or [download it as a ZIP](https://github.com/alvaromoo/sabadingo-subtitle-sync/archive/refs/heads/main.zip) and unzip it, then open `site/index.html` in your browser. There is nothing to install.
